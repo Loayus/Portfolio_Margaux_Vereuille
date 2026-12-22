@@ -105,3 +105,64 @@ section { position: relative; scroll-margin-top: 0; }
   .sommaire__titre .mot img { position: static; transform: none; height: 3.6rem; }
   .sommaire__titre .script { bottom: -.1em; right: -.5em; writing-mode: horizontal-tb; transform: none; }
 }
+
+/* ---------- Projets ---------- */
+.projet { grid-template-columns: minmax(0, 1fr); padding: 0 var(--marge) clamp(4rem, 8vw, 8rem); display: grid; gap: clamp(2rem, 4vw, 4rem); }
+.projet > * { min-width: 0; }
+.projet h3 { width: fit-content; font-weight: 400; font-size: 1.35em; line-height: 1.25; border-bottom: 3px solid var(--bleu); padding-bottom: .15em; }
+.projet h3 + p, .projet p + p { margin-top: .9em; }
+.texte { max-width: 38em; }
+.texte > a { display: block; }
+.texte > * + * { margin-top: 1.2em; }
+.logiciel { display: flex; align-items: center; gap: .7em; }
+.logiciel img { width: 2.6em; }
+
+.duo { display: grid; grid-template-columns: minmax(0, var(--a, 2fr)) minmax(0, var(--b, 1fr)); gap: clamp(2rem, 4vw, 4.5rem); align-items: center; }
+.duo--trait > .texte { border-left: 4px solid var(--bleu); padding-left: clamp(1.2rem, 2vw, 2.4rem); padding-block: 1.5rem; }
+
+/* Composition : chaque image garde la place qu'elle occupe dans le portfolio.
+   --x, --y et --l (position et largeur) sont en % de la composition, --r est son ratio. */
+.compo { position: relative; aspect-ratio: var(--r); }
+.compo > * { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--l) * 1%); }
+.compo a { display: block; }
+.compo a img { width: 100%; }
+.compo > .bloc { height: calc(var(--h) * 1%); background: var(--bloc); }
+.compo > .mot { width: auto; color: var(--bleu); line-height: 1; }
+.compo > .vertical { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .15em; }
+.detoure img { filter: drop-shadow(0 1.2rem 1.1rem rgb(52 56 120 / .3)); }
+
+a.zoom { cursor: zoom-in; }
+.palette { display: flex; gap: 1rem; }
+.palette li { width: 3.6rem; aspect-ratio: 1; border-radius: 50%; background: var(--c); }
+.japandi { height: 3.6rem; margin-bottom: .6rem; }
+
+.galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 4.5rem); }
+.galerie a { position: relative; display: block; }
+.galerie a[class*="cale"]::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--bloc); translate: var(--dx) var(--dy); }
+.galerie .cale-hg { --dx: -7%; --dy: -8%; }
+.galerie .cale-bd { --dx: 6%; --dy: 8%; }
+.galerie .cale-bg { --dx: -6%; --dy: 9%; }
+.galerie { isolation: isolate; }
+
+@media (max-width: 900px) {
+  .duo { grid-template-columns: minmax(0, 1fr); }
+  .duo > .texte { order: -1; }
+}
+@media (max-width: 700px) {
+  .compo:not(.compo--fixe) { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 1rem; align-items: center; }
+  .compo:not(.compo--fixe) > * { position: static; width: auto; }
+  .compo:not(.compo--fixe) > .large { grid-column: 1 / -1; }
+  .compo:not(.compo--fixe) > :is(.bloc, .deco, .mot:not(.legende)) { display: none; }
+  .compo:not(.compo--fixe) > .materiaux { position: relative; left: 0; top: 0; }
+  .compo a img { max-height: 26rem; object-fit: contain; }
+  .galerie { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .galerie a[class*="cale"]::before { display: none; }
+}
+
+/* Ajustements par projet */
+.embleme { width: min(100%, 20rem); }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: stretch; }
+.plans a { background: #fff; display: grid; align-items: center; }
+.facade { display: grid; gap: 2rem; }
+.facade img { width: min(100%, 30rem); }
+.materiaux { background: var(--bloc); }
