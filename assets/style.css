@@ -166,3 +166,12 @@ a.zoom { cursor: zoom-in; }
 .facade { display: grid; gap: 2rem; }
 .facade img { width: min(100%, 30rem); }
 .materiaux { background: var(--bloc); }
+
+/* ---------- Contact ---------- */
+.contact { padding: clamp(3rem, 6vw, 6rem) var(--marge) clamp(5rem, 9vw, 9rem); }
+.contact ul { margin-top: 2.5rem; padding-left: clamp(1.2rem, 4vw, 4rem); border-left: 4px solid var(--bleu); display: grid; gap: clamp(1.8rem, 3.5vw, 3.2rem); }
+.contact li { display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 2.6rem); font-family: "Open Sans", sans-serif; font-size: clamp(1rem, .8rem + 1.1vw, 1.9rem); letter-spacing: 0; min-width: 0; }
+.contact li img { width: clamp(2.6rem, 4.5vw, 4.4rem); height: clamp(2.4rem, 4.2vw, 4.2rem); object-fit: contain; flex: none; }
+.contact li a, .contact li span { overflow-wrap: anywhere; }
+.contact a { text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.contact a:hover { text-decoration-thickness: 3px; }
