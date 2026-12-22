@@ -1,0 +1,70 @@
+/* ---------- Polices ---------- */
+@font-face { font-family: "Gilda Display"; src: url("fonts/gilda-display.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Great Vibes"; src: url("fonts/great-vibes.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Open Sans"; src: url("fonts/open-sans.woff2") format("woff2"); font-display: swap; }
+
+/* ---------- Base ---------- */
+:root {
+  --fond: #c9cdf1;
+  --bloc: #8994e8;
+  --bleu: #0e28ed;
+  --texte: #2440e4;
+  --script: #4262f1;
+  --rail: 4.5rem;
+  --marge: clamp(1.25rem, 4vw, 4.5rem);
+  --serif: "Gilda Display", "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 400 clamp(1.125rem, .95rem + .55vw, 1.5rem)/1.5 var(--serif);
+  letter-spacing: -.015em;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ol, ul, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 4px; }
+::selection { background: var(--bleu); color: var(--fond); }
+
+main { padding-left: var(--rail); }
+section { position: relative; scroll-margin-top: 0; }
+
+.evitement { position: absolute; left: -999px; z-index: 20; padding: .6rem 1rem; background: var(--bleu); color: #fff; }
+.evitement:focus { left: 1rem; top: 1rem; }
+
+/* ---------- Couverture ---------- */
+.couverture { min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 4rem var(--marge) 7rem; }
+.couverture__titre {
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+  width: min(100%, 60rem, 100svh);
+  aspect-ratio: 945 / 552;
+  color: var(--script);
+}
+.couverture__titre > * { position: absolute; font-size: max(1rem, 4.1cqw); line-height: 1; font-weight: 400; }
+.couverture h1 { inset: 0; }
+.couverture h1 img { position: absolute; }
+.couverture .port { left: 18.9%; top: 11.8%; width: 65.6%; }
+.couverture .folio { left: 13.6%; top: 53.4%; width: 75.6%; }
+.couverture h1 span {
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+  text-align: center; font: 9.6cqw/1 "Great Vibes", cursive; letter-spacing: 0;
+}
+.couverture .hg { left: 0; top: 0; }
+.couverture .g { left: 0; top: 48%; }
+.couverture .d { right: 0; top: 48%; }
+.couverture .bd { right: 0; bottom: 0; }
+.couverture__batiment { position: absolute; right: 0; bottom: 0; width: min(31vw, 40rem); animation: tracer 1.6s cubic-bezier(.3, 0, .2, 1) both; }
+@keyframes tracer { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+
+@media (max-width: 900px) {
+  .couverture__batiment { width: min(80vw, 32rem); }
+  .couverture { padding-bottom: 14rem; }
+}
