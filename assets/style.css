@@ -175,3 +175,23 @@ a.zoom { cursor: zoom-in; }
 .contact li a, .contact li span { overflow-wrap: anywhere; }
 .contact a { text-decoration-thickness: 1px; text-underline-offset: .25em; }
 .contact a:hover { text-decoration-thickness: 3px; }
+
+/* ---------- Navigation : la ligne pointillée de la couverture ---------- */
+.rail { position: fixed; z-index: 10; inset: 0 auto 0 0; width: var(--rail); display: flex; align-items: center; background: var(--fond); }
+.rail::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 4px; background: repeating-linear-gradient(var(--bleu) 0 12px, transparent 12px 17px); }
+.rail ol { width: 100%; }
+.rail a { display: grid; place-items: center; height: min(3.4rem, 9svh); margin-right: 4px; text-decoration: none; font-size: 1.3rem; line-height: 1; }
+.rail a:hover { background: rgb(137 148 232 / .45); }
+.rail a[aria-current] { background: var(--bloc); color: var(--bleu); }
+.rail .nom { display: none; }
+
+@media (max-width: 900px) {
+  :root { --rail: 0rem; }
+  html { scroll-padding-top: 3.6rem; }
+  .rail { position: sticky; inset: 0 0 auto; width: auto; height: 3.4rem; padding: 0 var(--marge); justify-content: space-between; }
+  .rail::after { inset: auto 0 0; width: auto; height: 3px; background: repeating-linear-gradient(90deg, var(--bleu) 0 12px, transparent 12px 17px); }
+  .rail .nom { display: grid; height: 100%; margin: 0; font: 1.8rem/1 "Great Vibes", cursive; letter-spacing: 0; }
+  .rail .nom--sommaire { font: 1.1rem/1 var(--serif); }
+  .rail ol { display: none; }
+  .couverture { min-height: calc(100svh - 3.4rem); }
+}
